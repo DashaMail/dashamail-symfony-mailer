@@ -1,0 +1,109 @@
+{
+    "name": "dashamail/symfony-mailer",
+    "description": "DashaMail REST API v2 client with a native Symfony Mailer transport",
+    "type": "symfony-bundle",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "DashaMail",
+            "email": "support@dashamail.ru",
+            "homepage": "https://dashamail.ru"
+        }
+    ],
+    "homepage": "https://dashamail.ru/api/",
+    "support": {
+        "docs": "https://dashamail.ru/api/",
+        "issues": "https://github.com/DashaMail/dashamail-symfony-mailer/issues",
+        "source": "https://github.com/DashaMail/dashamail-symfony-mailer"
+    },
+    "keywords": [
+        "dashamail",
+        "email",
+        "symfony",
+        "mailer",
+        "transactional",
+        "sdk",
+        "transport"
+    ],
+    "require": {
+        "php": ">=8.1",
+        "ext-ctype": "*",
+        "ext-filter": "*",
+        "ext-json": "*",
+        "ext-mbstring": "*",
+        "symfony/http-client": "^6.4 || ^7.0 || ^8.0",
+        "symfony/mailer": "^6.4 || ^7.0 || ^8.0",
+        "symfony/mime": "^6.4 || ^7.0 || ^8.0"
+    },
+    "require-dev": {
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^10.5 || ^11.5 || ^12.5 || ^13.0",
+        "symfony/config": "^6.4 || ^7.0 || ^8.0",
+        "symfony/dependency-injection": "^6.4 || ^7.0 || ^8.0",
+        "symfony/framework-bundle": "^6.4 || ^7.0 || ^8.0",
+        "symfony/http-foundation": "^6.4 || ^7.0 || ^8.0",
+        "symfony/http-kernel": "^6.4 || ^7.0 || ^8.0",
+        "symfony/remote-event": "^6.4 || ^7.0 || ^8.0",
+        "symfony/webhook": "^6.4 || ^7.0 || ^8.0",
+        "symfony/yaml": "^6.4 || ^7.0 || ^8.0"
+    },
+    "suggest": {
+        "symfony/framework-bundle": "Required to use DashaMailBundle to register the transport factory, API client and webhook parser",
+        "symfony/webhook": "Receives DashaMail transactional webhooks as Symfony RemoteEvents",
+        "symfony/remote-event": "Maps DashaMail webhooks to Symfony mailer events"
+    },
+    "autoload": {
+        "psr-4": {
+            "DashaMail\\SymfonyMailer\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "DashaMail\\SymfonyMailer\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": false
+    },
+    "scripts": {
+        "test": "phpunit",
+        "test:unit": "phpunit --testsuite unit",
+        "test:functional": "phpunit --testsuite functional",
+        "analyse": "phpstan analyse --memory-limit=1G",
+        "audit:contract": [
+            "python3 scripts/generate.py --check",
+            "python3 scripts/audit_contract.py"
+        ],
+        "check": [
+            "@audit:contract",
+            "@analyse",
+            "@test"
+        ]
+    },
+    "archive": {
+        "exclude": [
+            "/.github",
+            "/tests",
+            "/scripts",
+            "/spec",
+            "/phpunit.xml.dist",
+            "/phpstan.neon.dist",
+            "/.gitignore",
+            "/vendor",
+            "/composer.lock",
+            "/.env",
+            "/.env.*",
+            "/.phpstan",
+            "/.phpunit.cache",
+            "/.phpunit.result.cache"
+        ]
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "1.x-dev"
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
